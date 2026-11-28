@@ -1,10 +1,10 @@
 [project]
-name = "sports-pipeline"
+name = "slate"
 version = "0.1.0"
-description = "Streaming NBA play-by-play pipeline focused on correctness and freshness"
+description = "Streaming sports play-by-play pipeline focused on correctness and freshness"
 readme = "README.md"
 authors = [
-    { name = "briaansjkim", email = "briaansjkim@gmail.com" }
+    { name = "briansjkim", email = "39395494+briansjkim@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
