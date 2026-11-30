@@ -76,6 +76,21 @@ services:
       timeout: 5s
       retries: 24
 
+  kafka-ui:
+    # Dev-only web UI for Kafka: topics, partitions, messages, consumer lag.
+    # http://localhost:8080
+    image: kafbat/kafka-ui:v1.5.1
+    container_name: kafka-ui
+    ports:
+      - "8080:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: slate-local
+      # Containers reach Kafka on its internal listener, not localhost:9092.
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:19092
+    depends_on:
+      kafka:
+        condition: service_healthy
+
 volumes:
   pgdata:
   localstack-data:
